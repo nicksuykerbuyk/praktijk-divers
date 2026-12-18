@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FotoBoog from '../components/sections/FotoBoog.astro';
+import Stappen from '../components/sections/Stappen.astro';
+import Bericht from '../components/sections/Bericht.astro';
+
+const stappen = [
+  {
+    title: 'Verkennend gesprek',
+    text: 'Via e-mail of telefonisch contact bespreken we kort uw vraag of situatie. Op basis van dit gesprek wordt er dan gekeken of ik de juiste persoon ben om te helpen. Indien de uitkomst van dit verkennend gesprek positief is, plannen we een intakegesprek in.',
+  },
+  {
+    title: 'Intakegesprek',
+    text: 'Het intakegesprek is bedoeld om kennis te maken met u of uw kind en we gaan dieper in op de hulpvraag. Op deze manier kan ik dan een ruimer beeld vormen over “het probleem”/de hulpvraag. Samen bekijken we wat de verwachtingen zijn en hoe we hieraan tegemoet kunnen komen. Jij staat centraal.',
+  },
+  {
+    title: 'Start begeleiding',
+    text: 'Nu kan er begonnen worden met de therapie. Tijdens de therapiesessies worden diverse technieken gebruikt. Welke techniek er juist gebruikt wordt, hangt af van waar u of uw kind zich het beste bij voelt. De begeleiding van een kind zal steeds zonder ouder plaatsvinden. We doen dit om een zo goed mogelijke vertrouwensband op te bouwen.',
+  },
+  {
+    title: 'Tussentijds evaluatiegesprek',
+    text: 'Tijdens dit gesprek gaan we kijken hoe u of het kind zich voelt en de veranderingen die plaatsvinden. Indien er vragen of opmerkingen zijn, kunnen we dit nu bespreken. Wanneer het om een kind gaat, zal dit gesprek met de ouders gebeuren.',
+  },
+];
+---
+
+<BaseLayout title="Informatie" description="Hoe je bij Praktijk Divers terechtkan en hoe we de sessies aanpakken: verkennend gesprek, intake, begeleiding en evaluatie.">
+  <section class="section">
+    <div class="container intro">
+      <div class="stack">
+        <h1>Informatie</h1>
+        <p>Hier kan je lezen hoe je bij mij terecht kan en hoe we de sessies aanpakken. Heb je verder nog vragen? Stuur me gerust een berichtje via de <a href="/contact/">contactpagina</a>.</p>
+      </div>
+      <FotoBoog name="Praktijk-Divers-12.jpg" alt="Materiaal voor creatieve therapie in de praktijk" corner="top-left" minHeight="300px" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <Stappen steps={stappen} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <blockquote class="card quote">
+        <p><em>People tend to believe that grief shrinks over time.<br />What really happens is that we grow around our grief.</em></p>
+      </blockquote>
+    </div>
+  </section>
+
+  <Bericht />
+</BaseLayout>
+
+<style>
+  .intro { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-xl); align-items: center; }
+  @media (max-width: 767px) { .intro { grid-template-columns: 1fr; gap: var(--space-l); } }
+  .quote { text-align: center; color: var(--color-heading); font-weight: 700; }
+  @media (max-width: 767px) { .quote { padding: 25px; } }
+</style>

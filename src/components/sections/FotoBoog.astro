@@ -1,0 +1,32 @@
+---
+/**
+ * Foto in een kader met één ronde hoek (boog) en een warme waas erover, zoals op de vorige site.
+ */
+import Foto from '../Foto.astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  /** Welke hoek rond is */
+  corner?: 'top-left' | 'top-right';
+  minHeight?: string;
+}
+const { name, alt, corner = 'top-left', minHeight = '580px' } = Astro.props;
+---
+
+<div class:list={['foto-boog', `foto-boog--${corner}`]} style={`--boog-hoogte: ${minHeight}`}>
+  <Foto name={name} alt={alt} sizes="(max-width: 767px) 100vw, 45vw" class="foto-boog__img" />
+</div>
+
+<style>
+  .foto-boog {
+    position: relative; overflow: hidden; min-height: var(--boog-hoogte); height: 100%;
+    border-radius: var(--radius-m); box-shadow: var(--shadow-s);
+  }
+  .foto-boog--top-left { border-top-left-radius: var(--radius-arch); }
+  .foto-boog--top-right { border-top-right-radius: var(--radius-arch); }
+  .foto-boog::after { content: ''; position: absolute; inset: 0; background: var(--photo-tint); pointer-events: none; }
+  .foto-boog :global(.foto-boog__img), .foto-boog :global(picture) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foto-boog :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 767px) { .foto-boog { min-height: min(var(--boog-hoogte), 400px); } }
+</style>

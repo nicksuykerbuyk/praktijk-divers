@@ -34,12 +34,14 @@ h1, h2, h3, h4 {
   line-height: var(--line-height-heading);
   text-wrap: balance;
 }
-h1 { font-size: var(--text-xxl); }
-h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-l); }
+h1, h2, h3, h4 { color: var(--color-heading); }
+h1 { font-size: var(--text-xxl); font-weight: 700; }
+h2 { font-size: var(--text-xl); font-weight: 600; }
+h3 { font-size: var(--text-l); font-weight: 500; }
+h4 { font-size: var(--text-h4); font-weight: 500; }
 p { text-wrap: pretty; }
-a { color: var(--color-primary); text-underline-offset: 0.15em; }
-a:hover { color: var(--color-accent); }
+a { color: var(--color-primary-dark); text-underline-offset: 0.15em; }
+a:hover { color: var(--color-heading); }
 
 /* Lopende tekst uit markdown of een CMS */
 .prose > * + * { margin-top: 1em; }
@@ -60,20 +62,23 @@ a:hover { color: var(--color-accent); }
 /* Knoppen */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  padding: 0.8em 1.5em;
-  border: 2px solid transparent;
+  padding: 12px 30px;
+  border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-weight: 600; line-height: 1.2; text-decoration: none;
+  font-weight: 500; line-height: 1; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.btn--primary { background: var(--color-accent); color: var(--color-accent-contrast); }
-.btn--primary:hover { background: color-mix(in srgb, var(--color-accent) 85%, black); color: var(--color-accent-contrast); }
-.btn--outline { border-color: currentColor; color: inherit; background: transparent; }
+.btn--primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
+.btn--primary:hover { background: color-mix(in srgb, var(--color-primary) 82%, black); border-color: color-mix(in srgb, var(--color-primary) 82%, black); color: var(--color-primary-contrast); }
+.btn--outline { border-color: var(--color-primary); color: var(--color-primary-dark); background: transparent; }
 .btn--outline:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
 
+/* Witte kaart met zachte schaduw */
+.card { background: var(--color-surface); border-radius: var(--radius-m); box-shadow: var(--shadow-m); padding: var(--space-l); }
+
 /* Toegankelijkheid */
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 3px; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

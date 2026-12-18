@@ -1,5 +1,9 @@
 ---
+import { Picture } from 'astro:assets';
 import { site } from '../site.config';
+import { foto } from '../lib/fotos';
+
+const logo = foto('Divers.png');
 
 const current = Astro.url.pathname;
 ---
@@ -7,8 +11,11 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
-      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
-      <span>{site.name}</span>
+      {logo ? (
+        <Picture src={logo} alt="" widths={[120, 240]} sizes="120px" formats={['avif', 'webp']} loading="eager" class="site-header__img" />
+      ) : (
+        <span>Divers</span>
+      )}
     </a>
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
@@ -49,17 +56,18 @@ const current = Astro.url.pathname;
   .site-header {
     position: sticky; top: 0; z-index: 50;
     background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
   }
   .site-header__inner {
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
     min-height: var(--header-height);
   }
-  .site-header__logo { font-weight: 700; font-size: var(--text-l); text-decoration: none; color: var(--color-text); }
+  .site-header__logo { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-xl); text-decoration: none; color: var(--color-heading); }
+  .site-header__img { display: block; width: auto; height: 42px; }
+  @media (max-width: 478px) { .site-header__img { height: auto; width: 100px; } }
   .site-nav { display: flex; align-items: center; gap: var(--space-m); }
-  .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
-  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
+  .site-nav ul { display: flex; gap: var(--space-s); list-style: none; padding: 0; }
+  .site-nav ul a { display: block; padding: 12px 6px; color: var(--color-text); text-decoration: none; }
+  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-primary-dark); }
 
   .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
   .site-header__burger, .site-header__burger::before, .site-header__burger::after {
@@ -72,7 +80,7 @@ const current = Astro.url.pathname;
   [aria-expanded='true'] .site-header__burger::before { transform: translateY(7px) rotate(45deg); }
   [aria-expanded='true'] .site-header__burger::after { transform: translateY(-7px) rotate(-45deg); }
 
-  @media (max-width: 860px) {
+  @media (max-width: 991px) {
     .site-header__toggle { display: block; }
     .site-nav {
       display: none;
@@ -80,7 +88,7 @@ const current = Astro.url.pathname;
       flex-direction: column; align-items: stretch;
       padding: var(--space-m) var(--gutter) var(--space-l);
       background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-primary-soft);
       box-shadow: var(--shadow-m);
     }
     .site-nav.is-open { display: flex; }

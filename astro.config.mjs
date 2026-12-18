@@ -35,18 +35,39 @@ export default defineConfig({
    *     options: { variants: [{ weight: '100 900', style: 'normal', src: ['./src/assets/fonts/merk.woff2'] }] } }
    */
   fonts: [
+    // Zelfde lettertypes als de vorige site (Oswald voor titels, Public Sans voor tekst),
+    // lokaal uit de npm-pakketten @fontsource-variable/oswald en @fontsource-variable/public-sans.
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Public Sans',
       cssVariable: '--font-brand-body',
-      fallbacks: ['system-ui', 'sans-serif'],
+      fallbacks: ['Arial', 'sans-serif'],
       options: {
         variants: [
           {
             weight: '100 900',
             style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            src: ['./node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2'],
+          },
+          {
+            weight: '100 900',
+            style: 'italic',
+            src: ['./node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-italic.woff2'],
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Oswald',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['Arial', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            weight: '200 700',
+            style: 'normal',
+            src: ['./node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2'],
           },
         ],
       },

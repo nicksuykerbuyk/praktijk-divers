@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bericht from '../components/sections/Bericht.astro';
+import { site } from '../site.config';
+
+const { address } = site.contact;
+---
+
+<BaseLayout title="Praktisch" description="Duur, kostprijs en locatie van de sessies bij Praktijk Divers in Essen.">
+  <section class="section titel">
+    <div class="container">
+      <h1>Praktisch</h1>
+    </div>
+  </section>
+
+  <section class="section info">
+    <div class="container container--narrow">
+      <div class="card prose">
+        <h2>Duur</h2>
+        <p>Alle sessies duren één uur.</p>
+
+        <h2>Kostprijs therapie</h2>
+        <ul>
+          <li>Intakegesprek – 50 euro</li>
+          <li>Kinderen die jonger zijn dan 12 jaar – 40 euro</li>
+          <li>Kinderen die ouder zijn dan 12 jaar – 50 euro</li>
+          <li>Volwassenen – 65 euro</li>
+          <li>Schoolbezoek – 80 euro zonder kilometervergoeding</li>
+          <li>Rouwkoffer te huur: 40 euro / 2 weken (4 euro / dag)</li>
+        </ul>
+        <p>Indien je een afspraak niet kan nakomen, zonder tijdig te annuleren (minstens 24 uur voor het afgesproken tijdstip), wordt de sessie alsnog in rekening gebracht.</p>
+
+        <h2>Locatie</h2>
+        <p>Alle sessies gaan door in onze praktijk, {address.street}, {address.postalCode} {address.city}.</p>
+        <p>Er is parkeergelegenheid voor de deur. U kan zich gewoon op de oprit parkeren.</p>
+      </div>
+    </div>
+  </section>
+
+  <Bericht />
+</BaseLayout>
+
+<style>
+  .titel { padding-bottom: 0; }
+  .info { padding-top: var(--space-l); }
+  .prose h2:first-child { margin-top: 0; }
+</style>

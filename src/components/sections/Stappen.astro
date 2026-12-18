@@ -1,0 +1,36 @@
+---
+/** Werkwijze in genummerde stappen (cijfer op een halve cirkel, zoals op de vorige site). */
+interface Props {
+  steps: { title: string; text: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="stappen">
+  {steps.map((step, i) => (
+    <li class="stap">
+      <span class="stap__nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <div class="stack" style="--stack-space: var(--space-xs)">
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .stappen { list-style: none; padding: 0; display: grid; gap: var(--space-m); }
+  .stap { display: flex; gap: var(--space-s); align-items: flex-start; }
+  .stap h3 { font-size: var(--text-h4); }
+  .stap__nr {
+    position: relative; flex-shrink: 0; width: 64px; height: 64px;
+    display: grid; place-items: center;
+    font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; color: var(--color-heading);
+  }
+  /* Halve cirkel linksonder, zoals de cijferbeelden op de vorige site */
+  .stap__nr::before {
+    content: ''; position: absolute; left: 6px; top: 32px; width: 42px; height: 21px;
+    border-radius: 0 0 21px 21px; background: var(--color-primary); z-index: -1;
+  }
+  @media (max-width: 478px) { .stap { flex-direction: column; gap: 0; } }
+</style>

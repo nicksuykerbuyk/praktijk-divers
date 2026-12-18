@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Foto from '../components/Foto.astro';
+import Lightbox from '../components/Lightbox.astro';
+
+const toekomstig = {
+  title: 'Vang je grootste droom',
+  image: 'Ontmoetingsdag-20-april-20324.jpg',
+  alt: 'Affiche “Vang je grootste droom”',
+  paragraphs: [
+    'Eindelijk is het zover!',
+    'Een nieuwe datum én super leuke workshops. Dit keer als thema “dromen”. Heb jij zin om een keertje mee te doen en leuke kinderen en jongeren te leren kennen die allemaal iemand missen?',
+    'Inschrijven of vragen? Neem snel contact op via onderstaande link.',
+    'Plaatsen zijn beperkt, dus niet twijfelen!',
+    'Liefs,',
+    'Lynn, Dorien & Lynn',
+  ],
+};
+
+const eerder = [
+  {
+    title: '“Ik wil je graag iets vertellen”',
+    image: 'IMG-20230929-WA0007.jpg',
+    alt: 'Affiche “Ik wil je graag iets vertellen”',
+    paragraphs: [
+      'Dit is de titel van onze nieuwe ontmoetingsdag. Deze gaat door op 16 december 2023. 🥳<br />Wil je graag iets vertellen aan iemand op een leuke en originele manier? Of wil je graag andere kinderen en jongeren leren kennen? 😍',
+      'Van harte welkom op deze leuke en creatieve dag met 2 workshops door Lynn van Praktijk Divers en Lynn van Atelier Memoro. Dorien van Wens Sterren sluit af met een Alohi ontspanningslesje. 🥰',
+      'Tot dan?<br />💚',
+      'Lynn, Lynn & Dorien.',
+      'Datum: zaterdag 16 december 2023',
+    ],
+  },
+  {
+    title: 'Help, ik voel zoveel',
+    image: 'help-ik-voel-zoveel.jpeg',
+    alt: 'Affiche “Help, ik voel zoveel”',
+    paragraphs: [
+      'Op zaterdag 15 april 2023 stond er een nieuwe ontmoetingsdag klaar. 🥳<br />Samen met Lynn van Atelier Memoro deden we 2 leuke workshops en een fijn ontspanningsmoment.',
+      'Liefs, 💚<br />Lynn & Lynn',
+    ],
+  },
+  {
+    title: 'Ontmoetingsdag jongeren',
+    image: 'Ontmoetingsdag-jongeren.jpg',
+    alt: 'Affiche ontmoetingsdag voor jongeren',
+    paragraphs: ['Ontmoetingsdag voor jongeren tussen 13 en 18 jaar, die een dierbare missen door overlijden, scheiding, verhuis, …'],
+  },
+  {
+    title: 'Kinderen die een dierbare missen',
+    image: 'Kinderen-die-een-dierbare-missen.jpeg',
+    alt: 'Affiche ontmoetingsdag voor kinderen die een dierbare missen',
+    paragraphs: ['Voor kinderen die mama of papa, een broer of zus, grootouders, een vriend of vriendin of een geliefd huisdier missen. Voor kinderen van 6 tot 12 jaar.'],
+  },
+];
+---
+
+<BaseLayout title="Events" description="Workshops en ontmoetingsdagen van Praktijk Divers voor kinderen en jongeren die iemand missen.">
+  <section class="section titel">
+    <div class="container">
+      <h1>Toekomstige evenementen</h1>
+    </div>
+  </section>
+
+  <section class="section event-sectie">
+    <div class="container event">
+      <Foto name={toekomstig.image} alt={toekomstig.alt} sizes="(max-width: 767px) 100vw, 360px" widths={[360, 720]} lightbox class="event__beeld" />
+      <div class="stack" style="--stack-space: var(--space-s)">
+        <h2 class="h3">{toekomstig.title}</h2>
+        <div class="stack" style="--stack-space: 0.75em">
+          {toekomstig.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <p><a class="btn btn--primary" href="/contact/">Neem contact op</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section titel">
+    <div class="container">
+      <h2 class="h3">Eerdere evenementen</h2>
+    </div>
+  </section>
+
+  {eerder.map((e) => (
+    <section class="section event-sectie">
+      <div class="container event">
+        <Foto name={e.image} alt={e.alt} sizes="(max-width: 767px) 100vw, 360px" widths={[360, 720]} lightbox class="event__beeld event__beeld--rond" />
+        <div class="stack" style="--stack-space: var(--space-s)">
+          <h3>{e.title}</h3>
+          <div class="stack" style="--stack-space: 0.75em">
+            {e.paragraphs.map((p) => <p set:html={p} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <Lightbox />
+</BaseLayout>
+
+<style>
+  .titel { padding-bottom: 0; }
+  .event-sectie { padding-block: var(--space-l); }
+  .event { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: var(--space-l); align-items: start; }
+  @media (max-width: 767px) { .event { grid-template-columns: 1fr; } }
+  .h3 { font-size: var(--text-l); font-weight: 500; }
+  .event :global(.event__beeld) { overflow: hidden; }
+  .event :global(.event__beeld--rond) { border-radius: var(--radius-m) 100px var(--radius-m) var(--radius-m); }
+  .event :global(.event__beeld img) { width: 100%; height: auto; }
+  .event :global(.foto-plaatshouder) { aspect-ratio: 3 / 4; }
+</style>

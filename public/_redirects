@@ -3,3 +3,14 @@
 # Voorbeelden:
 # /diensten/schilderwerken-binnen/ /schilderwerken/ 301
 # /contact-2/ /#contact 301
+
+# Oude WordPress-site praktijkdivers.be
+/home/ / 301
+/home / 301
+/cookiebeleid-eu/ /privacy/ 301
+/cookiebeleid-eu /privacy/ 301
+/wp-content/uploads/Privacybeleid-Privacy-Policy-2.pdf /privacy/ 301
+/wp-admin / 301
+/wp-login.php / 301
+/feed / 301
+/feed/ / 301

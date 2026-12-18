@@ -1,20 +1,172 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Foto from '../components/Foto.astro';
+import FotoBoog from '../components/sections/FotoBoog.astro';
+import Stappen from '../components/sections/Stappen.astro';
+import Bericht from '../components/sections/Bericht.astro';
+import { site } from '../site.config';
+
+const themas = ['Rouwverwerking', 'Kindertherapie', 'Begeleiding', 'Verlies'];
+
+const stappen = [
+  {
+    title: 'Verkennend gesprek',
+    text: 'Via e-mail of telefonisch contact bespreken we kort uw vraag of situatie. Op basis van dit gesprek wordt er dan gekeken of ik de juiste persoon ben om te helpen.',
+  },
+  {
+    title: 'Intakegesprek',
+    text: 'Het intakegesprek is bedoeld om kennis te maken met u of uw kind en we gaan dieper in op de hulpvraag.',
+  },
+  {
+    title: 'Start begeleiding',
+    text: 'Nu kan er begonnen worden met de therapie. Tijdens de therapiesessies worden diverse technieken gebruikt.',
+  },
+];
+
+const events = [
+  {
+    title: 'Vang je grootste droom',
+    text: [
+      'Een nieuwe datum én super leuke workshops. Dit keer als thema “dromen”. Heb jij zin om een keertje mee te doen en leuke kinderen en jongeren te leren kennen die allemaal iemand missen?',
+      'Inschrijven of vragen? Neem snel contact op via onderstaande link.',
+    ],
+    button: 'Lees meer',
+  },
+  {
+    title: '“Ik wil je graag iets vertellen.”',
+    text: [
+      '2 workshops voor kinderen en jongeren tussen 8 en 16 jaar die graag iets willen vertellen aan iemand op een leuke en creatieve manier.',
+      'Welkom op zaterdag 16 december 2023',
+      'Afsluiten doen we met een fijn ontspanningsmoment.',
+    ],
+    button: 'Lees meer',
+  },
+  { title: 'Bekijk alle events!', text: [], button: 'Alle events' },
+];
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout title="Creatieve kindertherapie – Rouw en verlies – Trauma" noindex>
+  <section class="section hero">
+    <div class="container hero__inner">
+      <div class="stack">
+        <h1>Creatieve kindertherapie<br />Rouw en verlies<br />Trauma</h1>
+        <p>Voor iedereen die zich minder goed voelt, worstelt met bepaalde gevoelens, graag eens ventileert bij iemand die écht luistert en met jou kan zoeken naar een oplossing voor dit gevoel.</p>
+        <div class="knoppen">
+          <a class="btn btn--primary" href="/praktisch/">Praktisch</a>
+          <a class="btn btn--outline" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <Foto name="Praktijk-Divers.png" alt={`${site.name} – creatieve kindertherapie in Essen`} loading="eager" widths={[400, 640, 960]} sizes="(max-width: 767px) 100vw, 560px" class="hero__beeld" />
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="themas-sectie">
+    <div class="container">
+      <ul class="themas">
+        {themas.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Mijn naam is Lynn</h2>
+      <p>Hallo allemaal! Ik ben Lynn (°26.04.1989), vrouw, mama van 2 fantastische dochters, zus, dochter, … en vooral ben ik mezelf.</p>
+      <p>De keuze om als therapeut aan de slag te gaan komt vooral voort uit eigen belevingen, tegenslagen, verliezen en moeilijkheden die in het verleden op mijn pad gekomen zijn. Vooral het gemis aan goede en laagdrempelige hulp in het verleden maakt mij nu zo gemotiveerd om anderen nu te kunnen helpen.</p>
+      <p>Dit is waarom ik samen met jou, je tiener of kind aan de slag wil gaan. Samen zoeken we jouw unieke weg op die je wil bewandelen, die veilig en comfortabel aanvoelt voor jou. Zodat jij, je tiener of kind zich weer goed en aanvaard kan voelen in deze maatschappij.</p>
+      <p>Dit gebeurt volledig op een eigen tempo, respectvolle en unieke manier.</p>
+      <p>Ben jij iemand die zich minder goed voelt, worstelt met bepaalde gevoelens, graag eens ventileert bij iemand die écht luistert en met jou kan zoeken naar een oplossing voor dit gevoel.</p>
+      <p>Neem dan contact op via de <a href="/contact/">contactpagina</a>.</p>
+      <p>Veel liefs,</p>
+      <p>Lynn</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container twee-kol">
+      <FotoBoog name="Praktijk-Divers-4.jpg" alt="Lynn aan het werk met kaarten in de praktijk" corner="top-right" minHeight="600px" />
+      <div class="stack werkwijze">
+        <h2>Werkwijze</h2>
+        <Stappen steps={stappen} />
+        <p class="werkwijze__knop"><a class="btn btn--primary" href="/informatie/">Lees meer</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section events-intro">
+    <div class="container container--narrow stack" style="--stack-space: var(--space-s)">
+      <h2>Events</h2>
+      <p>Regelmatig organiseer ik evenementen voor kinderen of jongeren die steun nodig hebben. Lees er hieronder meer over.</p>
+    </div>
+  </section>
+
+  <section class="section events-kaarten">
+    <div class="container">
+      <ul class="kaarten">
+        {events.map((e) => (
+          <li class="card kaart">
+            <svg class="kaart__icoon" viewBox="0 0 640 512" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M323.4 85.2l-96.8 78.4c-16.1 13-19.2 36.4-7 53.1c12.9 17.8 38 21.3 55.3 7.8l99.3-77.2c7-5.4 17-4.2 22.5 2.8s4.2 17-2.8 22.5l-20.9 16.2L512 316.8V128h-.7l-3.9-2.5L434.8 79c-15.3-9.8-33.2-15-51.4-15c-21.8 0-43 7.5-60 21.2zm22.8 124.4l-51.7 40.2C263 274.4 217.3 268 193.7 235.6c-22.2-30.5-16.6-73.1 12.7-96.8l83.2-67.3c-11.6-4.9-24.1-7.4-36.8-7.4C234 64 215.7 69.6 200 80l-72 48V352h28.2l91.4 83.4c19.6 17.9 49.9 16.5 67.8-3.1c5.5-6.1 9.2-13.2 11.1-20.6l17 15.6c19.5 17.9 49.9 16.6 67.8-2.9c4.5-4.9 7.8-10.6 9.9-16.5c19.4 13 45.8 10.3 62.1-7.5c17.9-19.5 16.6-49.9-2.9-67.8l-134.2-123zM16 128c-8.8 0-16 7.2-16 16V352c0 17.7 14.3 32 32 32H64c17.7 0 32-14.3 32-32V128H16zM48 320a16 16 0 1 1 0 32 16 16 0 1 1 0-32zM544 128V352c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V144c0-8.8-7.2-16-16-16H544zm32 208a16 16 0 1 1 32 0 16 16 0 1 1 -32 0z" /></svg>
+            <h3>{e.title}</h3>
+            {e.text.length > 0 && <div class="stack" style="--stack-space: 0.75em">{e.text.map((t) => <p>{t}</p>)}</div>}
+            <p class="kaart__knop"><a class="btn btn--primary" href="/events/">{e.button}</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container twee-kol twee-kol--omgekeerd">
+      <div class="stack praktisch">
+        <h2>Praktisch</h2>
+        <p><em>“Iedereen is uniek”</em></p>
+        <p>Alle sessies gaan door in onze praktijk, {site.contact.address.street}, {site.contact.address.postalCode} {site.contact.address.city}.</p>
+        <p>Voor meer informatie over kostprijs, locatie of duur van een sessie, bekijk onderstaande pagina.</p>
+        <p><a class="btn btn--primary" href="/praktisch/">Praktisch</a></p>
+      </div>
+      <FotoBoog name="Praktijk-Divers-9.jpg" alt="De therapieruimte van Praktijk Divers" corner="top-left" minHeight="580px" />
+    </div>
+  </section>
+
+  <Bericht />
 </BaseLayout>
+
+<style>
+  .hero { padding-block: clamp(3rem, 2rem + 4vw, 5.25rem); }
+  .hero__inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); align-items: center; }
+  .knoppen { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+  .hero :global(.hero__beeld img), .hero :global(img.hero__beeld) { width: 100%; height: auto; }
+  @media (max-width: 767px) { .hero__inner { grid-template-columns: 1fr; } }
+
+  .themas-sectie { padding-bottom: 0; }
+  .themas {
+    list-style: none; margin: 0; padding: var(--space-m) var(--space-l);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-s);
+    background: var(--color-primary); border-radius: var(--radius-band); box-shadow: var(--shadow-band);
+  }
+  .themas li {
+    text-align: center; color: var(--color-primary-contrast);
+    font-family: var(--font-heading); font-weight: 500; font-size: var(--text-l); line-height: var(--line-height-heading);
+  }
+  @media (max-width: 991px) { .themas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 478px) { .themas { grid-template-columns: 1fr; border-radius: 40px; } }
+
+  .twee-kol { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  @media (max-width: 767px) {
+    .twee-kol { grid-template-columns: 1fr; gap: var(--space-l); }
+    .twee-kol--omgekeerd > :first-child { order: 0; }
+    .werkwijze h2 { text-align: center; }
+    .werkwijze__knop { text-align: center; }
+  }
+  .praktisch { padding-inline: var(--space-m); }
+  @media (max-width: 767px) { .praktisch { padding-inline: 0; } }
+
+  .events-intro { padding-bottom: 0; text-align: center; }
+  .events-kaarten { padding-top: var(--space-l); }
+  .kaarten { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-m); }
+  @media (max-width: 991px) { .kaarten { grid-template-columns: 1fr; } }
+  .kaart { display: flex; flex-direction: column; align-items: center; gap: var(--space-s); text-align: center; }
+  .kaart__icoon { color: var(--color-primary); }
+  .kaart h3 { font-size: var(--text-h4); }
+  .kaart__knop { margin-top: auto; padding-top: var(--space-s); }
+</style>

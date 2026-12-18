@@ -1,0 +1,18 @@
+---
+/** "Stuur me een berichtje": staat onderaan de meeste pagina's, zoals op de vorige site. */
+---
+
+<section class="section bericht">
+  <div class="container bericht__inner">
+    <h2>Stuur me een berichtje</h2>
+    <div class="stack" style="--stack-space: var(--space-s)">
+      <p>Heb je een vraag, zit je ergens mee of wil je een afspraak inplannen? Stuur me dan een berichtje via de contactpagina.</p>
+      <p><a class="btn btn--primary" href="/contact/">Contact</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bericht__inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m) var(--space-xl); align-items: center; }
+  @media (max-width: 767px) { .bericht__inner { grid-template-columns: 1fr; } }
+</style>
