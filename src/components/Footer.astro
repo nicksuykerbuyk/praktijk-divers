@@ -4,6 +4,7 @@
  * plus een knop "terug naar boven" die verschijnt vanaf halverwege de pagina.
  */
 import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
 
 const year = new Date().getFullYear();
 ---
@@ -13,7 +14,7 @@ const year = new Date().getFullYear();
     <p>© <a href="/">{site.name}</a> {year} | <a href="https://billiebranding.be" target="_blank" rel="noopener">Website door Billie Branding</a></p>
     <ul>
       <li><a href="/privacy/">Privacyverklaring</a></li>
-      {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
+      {needsConsent && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
     </ul>
   </div>
 </footer>
