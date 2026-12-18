@@ -18,16 +18,17 @@ interface Props {
 
 const { name, alt, widths = [400, 640, 960, 1280], sizes = '(max-width: 767px) 100vw, 560px', loading = 'lazy', class: className, lightbox = false } = Astro.props;
 const src = foto(name);
+const w = src ? (widths.filter((x) => x <= src.width).length ? widths.filter((x) => x <= src.width) : [src.width]) : [];
 const large = src && lightbox ? await getImage({ src, width: Math.min(1600, src.width), format: 'webp' }) : undefined;
 ---
 
 {src ? (
   large ? (
     <a href={large.src} data-gallery-item data-alt={alt} class:list={['foto-link', className]}>
-      <Picture src={src} alt={alt} widths={widths.filter((w) => w <= src.width)} sizes={sizes} formats={['avif', 'webp']} loading={loading} />
+      <Picture src={src} alt={alt} widths={w} sizes={sizes} formats={['avif', 'webp']} loading={loading} />
     </a>
   ) : (
-    <Picture src={src} alt={alt} widths={widths.filter((w) => w <= src.width)} sizes={sizes} formats={['avif', 'webp']} loading={loading} class={className} />
+    <Picture src={src} alt={alt} widths={w} sizes={sizes} formats={['avif', 'webp']} loading={loading} class={className} />
   )
 ) : (
   <div class:list={['foto-plaatshouder', className]} role="img" aria-label={alt}></div>
